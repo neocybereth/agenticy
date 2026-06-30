@@ -1,26 +1,310 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #f0eee9;
+  --onyx: #0a0a0c;
+  --ink: #111111;
+  --signal: #22d3ee;
+  --ember: #ff5a00;
+  --background: var(--paper);
+  --foreground: var(--ink);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-dm-sans);
+  --font-serif: var(--font-dm-serif);
+  --font-mono: var(--font-inter);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: var(--paper);
+  scroll-behavior: auto;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100%;
+  overflow-x: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-dm-sans), Arial, Helvetica, sans-serif;
+  text-rendering: geometricPrecision;
+  cursor: none;
+}
+
+::selection {
+  background: var(--ember);
+  color: var(--onyx);
+}
+
+::-webkit-scrollbar {
+  width: 0.5rem;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--paper);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cccccc;
+}
+
+button,
+a,
+input {
+  cursor: none;
+}
+
+img,
+video,
+canvas,
+svg {
+  display: block;
+}
+
+.font-serif-display {
+  font-family: var(--font-dm-serif), Georgia, serif;
+}
+
+.font-display-black {
+  font-family: var(--font-archivo-black), Impact, sans-serif;
+}
+
+.section-label {
+  font-family: var(--font-inter), Arial, sans-serif;
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.28em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.clip-poly-1 {
+  clip-path: polygon(0 0, 100% 0, 100% 80%, 80% 100%, 0 100%);
+}
+
+.clip-poly-2 {
+  clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%, 0 20%);
+}
+
+.clip-poly-3 {
+  clip-path: polygon(0 12%, 12% 0, 100% 0, 100% 88%, 88% 100%, 0 100%);
+}
+
+.nav-link {
+  position: relative;
+  color: inherit;
+}
+
+.nav-link::after {
+  position: absolute;
+  right: 0;
+  bottom: -0.42rem;
+  left: 0;
+  height: 1px;
+  content: "";
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 240ms ease;
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.nav-icon {
+  display: inline-grid;
+  width: 2.2rem;
+  height: 2.2rem;
+  place-items: center;
+  color: white;
+  border: 1px solid rgb(255 255 255 / 0.35);
+  outline: 0;
+  transition:
+    transform 180ms ease,
+    background 180ms ease;
+}
+
+.nav-icon:hover,
+.nav-icon:focus-visible {
+  background: rgb(255 255 255 / 0.18);
+  transform: translateY(-1px);
+}
+
+.noise-filter {
+  mix-blend-mode: soft-light;
+  opacity: 0.34;
+}
+
+.custom-cursor {
+  filter: drop-shadow(0 0 10px rgb(255 255 255 / 0.22));
+}
+
+.agent-node {
+  position: absolute;
+  width: 0.82rem;
+  height: 0.82rem;
+  background: var(--signal);
+  border: 1px solid rgb(240 238 233 / 0.8);
+  border-radius: 999px;
+  box-shadow:
+    0 0 0 0.45rem rgb(34 211 238 / 0.08),
+    0 0 2rem rgb(34 211 238 / 0.48);
+}
+
+.signal-card-visual::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background:
+    radial-gradient(circle at 28% 24%, rgb(34 211 238 / 0.34), transparent 22%),
+    radial-gradient(circle at 76% 72%, rgb(255 90 0 / 0.24), transparent 24%),
+    linear-gradient(rgb(240 238 233 / 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(240 238 233 / 0.08) 1px, transparent 1px);
+  background-size: auto, auto, 44px 44px, 44px 44px;
+  opacity: 0.92;
+  transition: transform 700ms ease, opacity 700ms ease;
+}
+
+.signal-card-visual::after {
+  position: absolute;
+  inset: 18%;
+  content: "";
+  border: 1px solid rgb(240 238 233 / 0.18);
+  border-radius: 999px;
+  box-shadow:
+    0 0 0 3.5rem rgb(255 255 255 / 0.018),
+    0 0 5rem rgb(34 211 238 / 0.12);
+}
+
+.gallery-card:hover .signal-card-visual::before {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+.corner {
+  position: absolute;
+  z-index: 4;
+  width: 5rem;
+  height: 5rem;
+  pointer-events: none;
+  border-color: rgb(34 211 238 / 0.5);
+}
+
+.corner-tl {
+  top: 2rem;
+  left: 2rem;
+  border-top: 1px solid;
+  border-left: 1px solid;
+}
+
+.corner-tr {
+  top: 2rem;
+  right: 2rem;
+  border-top: 1px solid;
+  border-right: 1px solid;
+}
+
+.corner-bl {
+  bottom: 2rem;
+  left: 2rem;
+  border-bottom: 1px solid;
+  border-left: 1px solid;
+}
+
+.corner-br {
+  right: 2rem;
+  bottom: 2rem;
+  border-right: 1px solid;
+  border-bottom: 1px solid;
+}
+
+.gallery-card,
+.architecture-item {
+  box-shadow: 0 34px 110px rgb(0 0 0 / 0.14);
+}
+
+.overdrive-slider {
+  height: 0.28rem;
+  appearance: none;
+  background:
+    linear-gradient(90deg, var(--signal), var(--ember)) 0 0 / var(--slider-fill, 84%) 100%
+      no-repeat,
+    rgb(255 255 255 / 0.16);
+  outline: 0;
+}
+
+.overdrive-slider::-webkit-slider-thumb {
+  width: 1rem;
+  height: 1rem;
+  appearance: none;
+  background: var(--paper);
+  border: 2px solid var(--signal);
+  border-radius: 0;
+  box-shadow: 0 0 18px rgb(34 211 238 / 0.5);
+}
+
+.overdrive-slider::-moz-range-thumb {
+  width: 1rem;
+  height: 1rem;
+  background: var(--paper);
+  border: 2px solid var(--signal);
+  border-radius: 0;
+  box-shadow: 0 0 18px rgb(34 211 238 / 0.5);
+}
+
+.overdrive-slider:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 0.35rem;
+}
+
+@media (max-width: 767px) {
+  body {
+    cursor: auto;
+  }
+
+  button,
+  a,
+  input {
+    cursor: pointer;
+  }
+
+  .section-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.22em;
+  }
+
+  .corner {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .corner-tl,
+  .corner-tr {
+    top: 1rem;
+  }
+
+  .corner-bl,
+  .corner-br {
+    bottom: 1rem;
+  }
+
+  .corner-tl,
+  .corner-bl {
+    left: 1rem;
+  }
+
+  .corner-tr,
+  .corner-br {
+    right: 1rem;
+  }
 }
